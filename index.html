@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Método Cris</title>
+<meta name="description" content="Aprende a vender en TikTok Shop como afiliada, sin stock ni tienda, con el método de Cris.">
+<meta property="og:title" content="Método Cris: vende en TikTok Shop como afiliada">
+<meta property="og:description" content="El método con el que Cris genera más de 100.000 € al mes en ventas para marcas.">
+<meta property="og:image" content="img/poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: Cris hablando claro, cercana y segura; venta directa sin humo.
+IDEA: su propio panel de TikTok Shop como prueba; la landing se comporta como su perfil.
+PICTURE: el vídeo arriba y sus capturas reales justo debajo.
+COLOUR and TYPE: tinta casi negra, rosa TikTok #ff2e63 de acento, blanco; Anton para titulares, Inter para texto.
+LAYOUT: una columna móvil, bandas a todo el ancho, botón rosa repetido.
+*/
+:root{color-scheme:light;--ink:#0e0e12;--pink:#ff2e63;--soft:#fff0f4;--grey:#f3f3f5;--mut:#5b5b66}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{max-width:100%;display:block}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.band{padding:clamp(40px,7vw,80px) 0}
+.dark{background:var(--ink);color:#fff}
+.soft{background:var(--soft)}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0 0 16px;text-wrap:balance;letter-spacing:.2px}
+h1{font-size:clamp(34px,7vw,52px)}
+h2{font-size:clamp(30px,5.5vw,44px)}
+h1 em,h2 em{font-style:normal;color:var(--pink)}
+p{margin:0 0 14px}
+.lead{font-size:19px;color:#d9d9e0}
+.top{padding:28px 0 8px;text-align:center}
+.top .lead{max-width:600px;margin:0 auto 22px}
+.video{position:relative;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 20px 50px rgba(255,46,99,.25)}
+.video video{width:100%;height:100%;object-fit:cover}
+.btn{display:block;width:100%;max-width:460px;margin:22px auto 0;background:var(--pink);color:#fff;text-decoration:none;text-align:center;font-weight:800;font-size:19px;padding:18px 22px;border-radius:999px;box-shadow:0 10px 24px rgba(255,46,99,.35);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.under{text-align:center;font-size:14px;color:#a9a9b3;margin-top:10px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px 0 0;text-align:center}
+.figs div{background:#1c1c24;border-radius:12px;padding:14px 6px}
+.figs b{display:block;font:400 clamp(26px,6vw,38px)/1 Anton,Impact,sans-serif;color:#fff}
+.figs span{font-size:13px;color:#b9b9c4}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.shots figure{margin:0;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.shots figcaption{padding:10px 12px;font-size:14px;font-weight:600}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:center}
+.story img{border-radius:16px}
+ul.check{list-style:none;padding:0;margin:18px 0}
+ul.check li{position:relative;padding-left:34px;margin-bottom:12px}
+ul.check li::before{content:"";position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+ul.x li::before{background:#2a2a33 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 7l10 10M17 7L7 17' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.mods{display:grid;gap:12px;margin-top:22px}
+.mod{background:#fff;border-radius:14px;padding:16px 18px;border-left:0;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.mod b{display:block;font-size:17px}
+.mod span{color:var(--mut);font-size:15px}
+.extra{background:var(--ink);color:#fff;border-radius:14px;padding:18px}
+.extra b{color:var(--pink)}
+.price{text-align:center;background:#fff;color:var(--ink);border-radius:20px;padding:28px 20px;max-width:520px;margin:24px auto 0}
+.price .big{font:400 64px/1 Anton,Impact,sans-serif}
+.price .small{color:var(--mut);font-size:15px}
+details{background:#fff;border-radius:12px;padding:16px 18px;margin-bottom:10px;box-shadow:0 3px 10px rgba(0,0,0,.05)}
+summary{font-weight:800;cursor:pointer;list-style:none;position:relative;padding-right:28px}
+summary::after{content:"+";position:absolute;right:0;top:-2px;font-size:22px;color:var(--pink)}
+details[open] summary::after{content:"–"}
+details p{margin:12px 0 0;color:#33333d}
+footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
+.sticky{position:fixed;left:12px;right:12px;bottom:12px;z-index:9;display:none}
+.sticky .btn{margin:0 auto;padding:15px}
+@media(max-width:600px){.story{grid-template-columns:1fr}.story img{max-width:320px;margin:0 auto}.sticky.on{display:block}footer{padding-bottom:100px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<section class="dark band top" style="padding-top:34px">
+  <div class="wrap">
+    <h1>Cómo vendo más de <em>100.000 € al mes</em> en TikTok Shop sin stock ni tienda</h1>
+    <p class="lead">Y cómo puedes empezar tú como afiliada, paso a paso, aunque hoy no sepas por dónde empezar.</p>
+    <div class="video">
+      <video id="vsl" src="video.mp4" poster="img/poster.jpg" controls playsinline preload="metadata"></video>
+    </div>
+    <a class="btn" href="https://www.skool.com/metodo-de-cris-tiktokshop-1454/about">Quiero entrar al Método Cris</a>
+    <p class="under">Pago único · Acceso para siempre · Incluye acceso a mi canal de WhatsApp privado</p>
+    <div class="figs">
+      <div><b>118K €</b><span>vendidos en noviembre</span></div>
+      <div><b>14,4K €</b><span>de comisiones en noviembre</span></div>
+      <div><b>6.200</b><span>productos vendidos en un mes</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <h2>No te lo cuento: <em>te lo enseño</em></h2>
+    <p>Estas son capturas reales de mi panel de TikTok Shop. Sin cifras inventadas, sin filtros.</p>
+    <div class="shots">
+      <figure><img src="img/nov.jpg" alt="Panel de TikTok Shop de noviembre: 118,1K € de GMV y 14,4K € de comisiones" loading="lazy"><figcaption>Noviembre completo: 118,1K € vendidos y 14,4K € de comisiones</figcaption></figure>
+      <figure><img src="img/w7.jpg" alt="Últimos 7 días: 40,1K € de GMV y 5,3K € de comisiones" loading="lazy"><figcaption>Una sola semana: 40,1K € vendidos y 5,3K € para mí</figcaption></figure>
+      <figure><img src="img/d29.jpg" alt="29 de noviembre: 6,7K € de GMV y 859,83 € de comisiones" loading="lazy"><figcaption>Un día cualquiera: 859 € de comisiones</figcaption></figure>
+      <figure><img src="img/d27.jpg" alt="27 de noviembre: 6,4K € de GMV y 888,7 € de comisiones" loading="lazy"><figcaption>Otro día: 888 € de comisiones</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap story">
+    <img src="img/cris1.jpg" alt="Cris" loading="lazy">
+    <div>
+      <h2>Hace un año yo estaba <em>donde estás tú</em></h2>
+      <p>Empecé grabando vídeos antes de ir a la oficina y los fines de semana. Mis primeros vídeos no vendían y no sabía qué hacía mal.</p>
+      <p>Hasta que di con el producto y la forma de contarlo: un solo vídeo de una chaqueta pasó del millón de visitas y con él gané mis primeros 1.000 €.</p>
+      <p>Hoy vendo más de 100.000 € al mes para marcas, sin stock, sin tienda y sin pagar publicidad. <b>Todo lo que he aprendido por el camino está en este curso.</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark">
+  <div class="wrap">
+    <h2>Esto es para ti <em>si…</em></h2>
+    <ul class="check">
+      <li>Ves a otras chicas vendiendo en TikTok Shop y no sabes cómo lo hacen.</li>
+      <li>Quieres un ingreso extra sin invertir en stock, web ni anuncios.</li>
+      <li>Ya lo has intentado, subes vídeos y no llegan las ventas.</li>
+      <li>Te da vergüenza la cámara y quieres aprender a grabarte con naturalidad.</li>
+    </ul>
+    <h2 style="margin-top:30px">Y no es para ti <em>si…</em></h2>
+    <ul class="check x">
+      <li>Buscas dinero rápido sin grabar ni subir vídeos.</li>
+      <li>No estás dispuesta a ser constante unas semanas.</li>
+    </ul>
+    <p style="color:#d9d9e0">TikTok Shop llegó a España en 2025. En Estados Unidos ya hay muchísimas afiliadas; aquí todavía hay hueco. Quien empieza ahora va por delante.</p>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <h2>Lo que vas a <em>conseguir</em></h2>
+    <p>Mi método completo, paso a paso, para que pases de no saber por dónde empezar a tener tu cuenta vendiendo. Todo lo que a mí me costó un año de prueba y error, ordenado para que tú lo hagas en semanas.</p>
+    <ul class="check">
+      <li><b>Dejar tu cuenta lista para vender desde el primer día</b>, sin errores que te frenen ni sanciones que te quiten visibilidad.</li>
+      <li><b>Conseguir muestras</b>, gratis o reembolsables, para empezar sin invertir en stock.</li>
+      <li><b>Saber qué productos elegir</b>: los que se venden de verdad, los que ya están quemados y cómo detectar un ganador antes que nadie.</li>
+      <li><b>Grabarte con naturalidad</b>, aunque hoy te dé vergüenza la cámara, y hacer vídeos que la gente ve hasta el final.</li>
+      <li><b>Enganchar en los primeros segundos</b> y contar el producto para que la gente compre, no solo para que mire.</li>
+      <li><b>Entender cómo funciona el algoritmo</b> para que tus vídeos lleguen a quien de verdad compra.</li>
+      <li><b>Trabajar con marcas que pagan bien</b>, negociar más comisión y saber qué hacer si una marca te falla.</li>
+      <li><b>Cobrar tus comisiones</b> y entender de verdad cuánto ganas con cada venta.</li>
+      <li><b>Los trucos que uso yo cada día</b> para vender más y que casi nadie cuenta.</li>
+      <li><b>Organizarte para ser constante</b> aunque trabajes o tengas poco tiempo, como hice yo al principio.</li>
+    </ul>
+    <div class="mods">
+      <div class="extra"><b>+ Acceso a mi canal de WhatsApp privado</b>, lo que más valor tiene:
+        <ul class="check" style="margin:14px 0 4px">
+          <li>Los <b>productos</b> que mejor me están funcionando esa semana, para que no pierdas tiempo ni dinero en muestras que no venden.</li>
+          <li>Los <b>hooks</b> que me están dando ventas, listos para que los uses en tus vídeos.</li>
+          <li>Cómo me <b>van los días</b>: lo que vendo, lo que pruebo, lo que funciona y lo que no, en tiempo real.</li>
+          <li>Avisos de <b>temporadas y ofertas</b> (Black Friday, Navidad…) y los hashtags especiales de cada momento.</li>
+          <li>Cambios en TikTok Shop en cuanto pasan.</li>
+        </ul>
+      </div>
+    </div>
+    <a class="btn" href="https://www.skool.com/metodo-de-cris-tiktokshop-1454/about">Quiero empezar hoy</a>
+  </div>
+</section>
+
+<section class="band dark" id="precio">
+  <div class="wrap" style="text-align:center">
+    <h2>Empieza hoy por menos de lo que <em>gano en un día</em></h2>
+    <div class="price">
+      <div class="small">Método Cris completo</div>
+      <div class="big">349 €</div>
+      <div class="small">+ IVA · pago único · acceso para siempre</div>
+      <ul class="check" style="text-align:left;max-width:360px;margin:20px auto">
+        <li>El Método Cris completo, paso a paso</li>
+        <li>Acceso a mi canal de WhatsApp privado: productos, hooks y cómo me van los días</li>
+      </ul>
+      <a class="btn" style="margin-top:6px" href="https://www.skool.com/metodo-de-cris-tiktokshop-1454/about">Entrar al Método Cris</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" style="text-align:center">
+  <div class="wrap">
+    <img src="img/cris2.jpg" alt="Cris" loading="lazy" style="width:200px;height:200px;object-fit:cover;border-radius:50%;margin:0 auto 18px;box-shadow:0 10px 30px rgba(255,46,99,.3)">
+    <h2>El mejor momento para empezar <em>fue ayer</em>. El segundo, hoy.</h2>
+    <p>Dentro de un año puedes estar deseando haber empezado hoy. Te espero dentro 💛 — Cris</p>
+    <a class="btn" href="https://www.skool.com/metodo-de-cris-tiktokshop-1454/about">Entrar ahora</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Método Cris · Los resultados mostrados son los de Cris y dependen del trabajo y la constancia de cada persona.</div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="https://www.skool.com/metodo-de-cris-tiktokshop-1454/about">Entrar al Método Cris</a></div>
+
+<script>
+{
+  const s=document.getElementById('sticky');
+  const onScroll=()=>s.classList.toggle('on',window.scrollY>700);
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+}
+</script>
+</body>
+</html>
