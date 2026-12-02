@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>¡Aquí tienes tu guía! · Método Cris</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0e12;--pink:#ff2e63;--soft:#fff0f4}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);line-height:1.5;text-align:center}
+.top{background:var(--ink);color:#fff;padding:44px 20px}
+h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(36px,6vw,56px);line-height:1.03;margin:0 0 12px}
+h1 em,h2 em{font-style:normal;color:var(--pink)}
+.btn{display:inline-block;background:var(--pink);color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:17px 30px;border-radius:999px;margin-top:18px;box-shadow:0 10px 24px rgba(255,46,99,.35)}
+.btn.w{background:#fff;color:var(--ink);box-shadow:none;border:2px solid var(--ink)}
+img{width:220px;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.45);margin:22px auto 0;display:block}
+.sec{padding:42px 20px;max-width:640px;margin:0 auto}
+h2{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:32px;line-height:1.05;margin:0 0 12px}
+</style>
+</head>
+<body>
+<section class="top">
+  <h1>¡Aquí tienes tu guía<span id="nm"></span>! <em>🎉</em></h1>
+  <p style="color:#d9d9e0;margin:0">Descárgala ahora y guárdala en tu móvil.</p>
+  <img src="/img/guia-portada.jpg" alt="Guía gratis">
+  <a class="btn" href="/guia/guia-metodo-cris.pdf" download id="dl">Descargar la guía (PDF)</a>
+</section>
+<section class="sec">
+  <h2>¿Quieres que te enseñe <em>cómo lo hago yo</em>?</h2>
+  <p>La guía es el principio. En el Método Cris te enseño paso a paso todo lo que hago para vender cada día, con mi canal de WhatsApp privado y llamadas grupales cada mes conmigo.</p>
+  <a class="btn" href="/?r=guia-gracias" id="cta">Ver el Método Cris →</a>
+</section>
+<script>
+(function(){
+  var n=new URLSearchParams(location.search).get('n');if(n)document.getElementById('nm').textContent=', '+n.slice(0,30);
+  var U="https://senpai-stats.netlify.app/api/hit";
+  function hit(p){try{navigator.sendBeacon(U,JSON.stringify({s:location.hostname,p:p,r:document.referrer,l:"es"}))}catch(e){}}
+  hit('/guia/gracias');
+  document.getElementById('dl').addEventListener('click',function(){hit('/clic/descargar-guia')});
+  document.getElementById('cta').addEventListener('click',function(){hit('/clic/guia-a-curso')});
+})();
+</script>
+</body>
+</html>
