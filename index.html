@@ -73,9 +73,17 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
 .sticky .btn{margin:0 auto;padding:15px}
 @media(max-width:600px){.story{grid-template-columns:1fr}.story img{max-width:320px;margin:0 auto}.sticky.on{display:block}footer{padding-bottom:100px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.promo{position:sticky;top:0;z-index:20;background:var(--pink);color:#fff;text-align:center;font-weight:800;font-size:15px;padding:9px 12px;letter-spacing:.2px}
+.promo .cd{display:inline-block;background:rgba(0,0,0,.22);border-radius:8px;padding:2px 9px;margin-left:8px;font-variant-numeric:tabular-nums}
+.launch{display:inline-block;background:var(--pink);color:#fff;font-weight:800;font-size:13px;letter-spacing:.6px;text-transform:uppercase;border-radius:999px;padding:6px 14px;margin-bottom:10px}
+.cdbox{display:flex;gap:8px;justify-content:center;margin:14px 0 4px}
+.cdbox div{background:var(--ink);color:#fff;border-radius:10px;min-width:62px;padding:8px 6px;font-family:Anton,Impact,sans-serif;font-size:26px;line-height:1}
+.cdbox small{display:block;font-family:Inter,sans-serif;font-size:10px;font-weight:700;opacity:.7;margin-top:4px;letter-spacing:.5px}
+.promo-hide .promo,.promo-hide .launch-wrap{display:none}
 </style>
 </head>
 <body>
+<div class="promo" id="promo">🚀 PRECIO DE LANZAMIENTO · termina en <span class="cd" data-cd>48:00:00</span></div>
 
 <section class="dark band top" style="padding-top:34px">
   <div class="wrap">
@@ -172,6 +180,9 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
   <div class="wrap" style="text-align:center">
     <h2>Empieza hoy por menos de lo que <em>gano en un día</em></h2>
     <div class="price">
+      <div class="launch-wrap"><span class="launch">Precio de lanzamiento</span>
+        <div class="cdbox" data-cdbox><div data-h>48<small>HORAS</small></div><div data-m>00<small>MIN</small></div><div data-s>00<small>SEG</small></div></div>
+        <div class="small" style="margin-bottom:10px">La oferta de lanzamiento termina cuando llegue a cero</div></div>
       <div class="small">Método Cris completo</div>
       <div class="big">349 €</div>
       <div class="small">+ IVA · pago único · acceso para siempre</div>
@@ -222,6 +233,25 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
     v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime/v.duration>=.5&&!h.m){h.m=1;hit('/video/50');}});
     v.addEventListener('ended',function(){if(!h.e){h.e=1;hit('/video/entero');}});
   }
+})();
+</script>
+<script>
+(function(){
+  var END=new Date("2026-12-04T23:15:00+01:00").getTime();
+  function p(n){return (n<10?"0":"")+n}
+  function tick(){
+    var t=Math.max(0,Math.floor((END-Date.now())/1000));
+    if(t<=0){document.documentElement.classList.add("promo-hide");return;}
+    var h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;
+    document.querySelectorAll("[data-cd]").forEach(function(e){e.textContent=p(h)+":"+p(m)+":"+p(s)});
+    document.querySelectorAll("[data-cdbox]").forEach(function(b){
+      b.querySelector("[data-h]").firstChild.nodeValue=p(h);
+      b.querySelector("[data-m]").firstChild.nodeValue=p(m);
+      b.querySelector("[data-s]").firstChild.nodeValue=p(s);
+    });
+    setTimeout(tick,1000);
+  }
+  tick();
 })();
 </script>
 </body>
