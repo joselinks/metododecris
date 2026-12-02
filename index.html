@@ -207,20 +207,20 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 }
 </script>
-<!-- Estadísticas (GoatCounter) -->
-<script data-goatcounter="https://metododecris.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- Estadísticas: Senpai Stats (panel propio) -->
 <script>
 (function(){
-  function ev(name,title){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:name,title:title||name,event:true});}}catch(e){}}
+  var U="https://senpai-stats.netlify.app/api/hit";
+  function hit(p){try{navigator.sendBeacon(U,JSON.stringify({s:location.hostname,p:p,r:document.referrer,l:document.documentElement.lang}))}catch(e){}}
+  hit(location.pathname+location.search);
   document.querySelectorAll('[data-track]').forEach(function(a){
-    a.addEventListener('click',function(){ev(a.getAttribute('data-track'),'Clic comprar: '+a.textContent.trim());});
+    a.addEventListener('click',function(){hit('/clic/'+a.getAttribute('data-track'));});
   });
   var v=document.getElementById('vsl');
-  if(v){var hit={};
-    v.addEventListener('play',function(){if(!hit.p){hit.p=1;ev('vsl-play','VSL: le dio al play');}});
-    v.addEventListener('timeupdate',function(){if(!v.duration)return;var r=v.currentTime/v.duration;
-      [[.25,'vsl-25','VSL: vio 25%'],[.5,'vsl-50','VSL: vio 50%'],[.75,'vsl-75','VSL: vio 75%']].forEach(function(m){if(r>=m[0]&&!hit[m[1]]){hit[m[1]]=1;ev(m[1],m[2]);}});});
-    v.addEventListener('ended',function(){if(!hit.e){hit.e=1;ev('vsl-100','VSL: lo vio entero');}});
+  if(v){var h={};
+    v.addEventListener('play',function(){if(!h.p){h.p=1;hit('/video/play');}});
+    v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime/v.duration>=.5&&!h.m){h.m=1;hit('/video/50');}});
+    v.addEventListener('ended',function(){if(!h.e){h.e=1;hit('/video/entero');}});
   }
 })();
 </script>
