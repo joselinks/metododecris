@@ -40,7 +40,7 @@ p{margin:0 0 14px}
 .vplay{position:absolute;left:0;right:0;top:var(--vp);bottom:var(--vp);border:0;background:transparent;cursor:pointer;padding:0}
 .vplay span{position:absolute;left:50%;top:63%;transform:translate(-50%,-50%)}
 .vplay:hover span{transform:translate(-50%,-50%) scale(1.07)}
-.vplay span{width:clamp(62px,15vw,84px);height:clamp(62px,15vw,84px);border-radius:50%;background:var(--pink);display:grid;place-items:center;box-shadow:0 10px 30px rgba(255,46,99,.55);animation:vpulse 1.8s ease-out infinite;transition:transform .15s}
+.vplay span{width:clamp(44px,11vw,58px);height:clamp(44px,11vw,58px);border-radius:50%;background:var(--pink);display:grid;place-items:center;box-shadow:0 10px 30px rgba(255,46,99,.55);animation:vpulse 1.8s ease-out infinite;transition:transform .15s}
 .vplay svg{width:38%;height:38%;margin-left:7%;fill:none;stroke:#fff;stroke-width:2.4;stroke-linejoin:round}
 .video.playing .vplay{display:none}
 @keyframes vpulse{0%{box-shadow:0 0 0 0 rgba(255,46,99,.55),0 10px 30px rgba(255,46,99,.5)}70%{box-shadow:0 0 0 18px rgba(255,46,99,0),0 10px 30px rgba(255,46,99,.5)}100%{box-shadow:0 0 0 0 rgba(255,46,99,0),0 10px 30px rgba(255,46,99,.5)}}
