@@ -218,6 +218,21 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
 }
 </script>
+<!-- Estadísticas propias del funnel (panel admin de la plataforma) -->
+<script src="https://app.metododecris.com/assets/mc-track.js"></script>
+<script>
+(function(){
+  if(!window.mcHit)return;
+  mcHit('landing_view');
+  document.querySelectorAll('a[href*="/empezar"]').forEach(function(a){a.addEventListener('click',function(){mcHit('click_buy',a.getAttribute('data-track')||'');});});
+  var v=document.getElementById('vsl');
+  if(v){var h={};
+    v.addEventListener('play',function(){if(!h.p){h.p=1;mcHit('video_play');}});
+    v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime/v.duration>=.5&&!h.m){h.m=1;mcHit('video_50');}});
+    v.addEventListener('ended',function(){if(!h.e){h.e=1;mcHit('video_end');}});
+  }
+})();
+</script>
 <!-- Estadísticas: Senpai Stats (panel propio) -->
 <script>
 (function(){
