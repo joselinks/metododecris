@@ -87,6 +87,13 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
 .cdbox div{background:var(--ink);color:#fff;border-radius:10px;min-width:62px;padding:8px 6px;font-family:Anton,Impact,sans-serif;font-size:26px;line-height:1}
 .cdbox small{display:block;font-family:Inter,sans-serif;font-size:10px;font-weight:700;opacity:.7;margin-top:4px;letter-spacing:.5px}
 .promo-hide .promo,.promo-hide .launch-wrap{display:none}
+.faq{max-width:680px;margin:18px auto 0}
+.faq details{background:#fff;border-radius:14px;margin-bottom:10px;padding:0 18px;border:1px solid #f1d5dd}
+.faq summary{cursor:pointer;font-weight:800;padding:16px 26px 16px 0;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:24px;color:var(--pink);font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin:0 0 16px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -99,7 +106,7 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
       <video id="vsl" src="video.mp4?v=3" poster="img/poster-video.jpg?v=1" playsinline preload="metadata"></video>
       <button class="vplay" id="vplay" aria-label="Reproducir vídeo"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span></button>
     </div>
-    <a class="btn" data-track="comprar-hero" href="https://app.metododecris.com/empezar/">Quiero entrar al Método Cris</a>
+    <a class="btn" data-track="comprar-hero" href="https://app.metododecris.com/empezar/">Quiero empezar</a>
     <div class="figs">
       <div><b>118K €</b><span>vendidos en noviembre</span></div>
       <div><b>14,4K €</b><span>de comisiones en noviembre</span></div>
@@ -135,7 +142,18 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
 
 <section class="band dark">
   <div class="wrap">
-    <h2>Por qué <em>ahora</em></h2>
+    <h2>Esto es para ti <em>si…</em></h2>
+    <ul class="check">
+      <li>Ves a otras chicas vendiendo en TikTok Shop y no sabes cómo lo hacen.</li>
+      <li>Quieres un ingreso extra sin invertir en stock, web ni anuncios.</li>
+      <li>Ya lo has intentado, subes vídeos y no llegan las ventas.</li>
+      <li>Te da vergüenza la cámara y quieres aprender a grabarte con naturalidad.</li>
+    </ul>
+    <h2 style="margin-top:30px">Y no es para ti <em>si…</em></h2>
+    <ul class="check x">
+      <li>Buscas dinero rápido sin grabar ni subir vídeos.</li>
+      <li>No estás dispuesta a ser constante unas semanas.</li>
+    </ul>
     <p style="color:#d9d9e0">TikTok Shop llegó a España en 2025. En Estados Unidos ya hay muchísimas afiliadas; aquí todavía hay hueco. Quien empieza ahora va por delante.</p>
   </div>
 </section>
@@ -168,41 +186,43 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
       </div>
       <div class="extra" style="margin-top:12px"><b>+ Llamadas grupales cada mes conmigo</b>: hablamos en directo, resuelvo tus dudas y vemos juntas qué te está fallando para que lo corrijas cuanto antes.</div>
     </div>
-    <a class="btn" data-track="comprar-despues-beneficios" href="https://app.metododecris.com/empezar/">Quiero empezar hoy</a>
+    <a class="btn" data-track="comprar-despues-beneficios" href="https://app.metododecris.com/empezar/">Quiero empezar</a>
   </div>
 </section>
 
-<section class="band dark" id="precio">
-  <div class="wrap" style="text-align:center">
-    <h2>Empieza hoy por menos de lo que <em>gano en un día</em></h2>
-    <div class="price">
-      <div class="small">Método Cris completo</div>
-      <div class="big">349 €</div>
-      <div class="small">IVA incluido · pago único · acceso para siempre</div>
-      <ul class="check" style="text-align:left;max-width:360px;margin:20px auto">
-        <li>El Método Cris completo, paso a paso</li>
-        <li>Acceso a mi canal de WhatsApp privado: productos, hooks y cómo me van los días</li>
-        <li>Llamadas grupales cada mes conmigo para resolver tus dudas</li>
-      </ul>
-      <a class="btn" data-track="comprar-caja-precio" style="margin-top:6px" href="https://app.metododecris.com/empezar/">Entrar al Método Cris</a>
-    </div>
-  </div>
-</section>
+
 
 
 <section class="band" style="text-align:center">
   <div class="wrap">
     <h2>El mejor momento para empezar <em>fue ayer</em>. El segundo, hoy.</h2>
     <p>Dentro de un año puedes estar deseando haber empezado hoy. Te espero dentro 💛 — Cris</p>
-    <a class="btn" data-track="comprar-final" href="https://app.metododecris.com/empezar/">Entrar ahora</a>
+    <a class="btn" data-track="comprar-final" href="https://app.metododecris.com/empezar/">Quiero empezar</a>
   </div>
 </section>
+
+<section class="band soft" id="preguntas">
+  <div class="wrap">
+    <h2>Preguntas <em>frecuentes</em></h2>
+    <div class="faq">
+      <details><summary>¿Necesito experiencia o saber de redes?</summary><p>No. Yo empecé sin saber nada. El método va paso a paso desde cero: cómo dejar tu cuenta lista, qué productos elegir y cómo grabarte.</p></details>
+      <details><summary>¿Tengo que comprar productos o invertir en stock?</summary><p>No. Como afiliada no compras ni envías nada: recomiendas productos de marcas y cobras una comisión por cada venta. Te enseño a conseguir muestras gratis o reembolsables para empezar.</p></details>
+      <details><summary>¿Tengo que salir en cámara?</summary><p>Sí, mi método se basa en grabarte recomendando productos. Si hoy te da vergüenza, tranquila: dentro te enseño a hacerlo con naturalidad, como hablándole a una amiga.</p></details>
+      <details><summary>¿Cuánto tiempo necesito al día?</summary><p>Yo empecé grabando antes de ir a la oficina y los fines de semana. Lo importante no es tener muchas horas, sino ser constante unas semanas.</p></details>
+      <details><summary>¿Cuándo voy a ver resultados?</summary><p>Depende de tu trabajo y tu constancia, y no te lo puedo prometer. Lo que sí hago es enseñarte lo que a mí me funciona para que no pierdas el año de prueba y error que perdí yo.</p></details>
+      <details><summary>¿Qué incluye el Método Cris?</summary><p>El curso completo paso a paso, mi canal de WhatsApp privado (los productos y hooks que me funcionan cada semana) y llamadas grupales cada mes conmigo para resolver tus dudas.</p></details>
+      <details><summary>¿Cómo empiezo?</summary><p>Pulsa en “Quiero empezar”, déjame tu nombre y tu WhatsApp y te enseño cómo entrar. El acceso es al momento y para siempre.</p></details>
+    </div>
+    <a class="btn" data-track="comprar-faq" href="https://app.metododecris.com/empezar/">Quiero empezar</a>
+  </div>
+</section>
+
 
 <footer>
   <div class="wrap">© 2026 Método Cris · Los resultados mostrados son los de Cris y dependen del trabajo y la constancia de cada persona.</div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn" data-track="comprar-boton-fijo" href="https://app.metododecris.com/empezar/">Entrar al Método Cris</a></div>
+<div class="sticky" id="sticky"><a class="btn" data-track="comprar-boton-fijo" href="https://app.metododecris.com/empezar/">Quiero empezar</a></div>
 
 <script>
 {
