@@ -94,6 +94,25 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
 .faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:24px;color:var(--pink);font-weight:400}
 .faq details[open] summary::after{content:"–"}
 .faq details p{margin:0 0 16px;color:var(--mut)}
+
+.lf{background:#fff;color:var(--ink);border-radius:22px;padding:20px 18px 18px;max-width:460px;margin:0 auto 26px;text-align:left;box-shadow:0 22px 60px rgba(255,46,99,.28);border:1.5px solid rgba(255,46,99,.55)}
+.lf .who{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.lf .who img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 22%;border:2.5px solid var(--pink);flex:none}
+.lf .who b{display:block;font-size:17px;line-height:1.25}
+.lf .who span{font-size:14px;color:var(--mut)}
+.lf label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+.lf input[type=text],.lf input[type=tel],.lf select{width:100%;font:inherit;font-size:16px;padding:13px 12px;border-radius:12px;border:1.5px solid #dcdce4;background:#fff;color:var(--ink)}
+.lf .row{display:flex;gap:8px}.lf .row select{width:auto;flex:none}
+.lf .ck{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--mut);margin-top:12px}.lf .ck input{margin-top:2px;flex:none}
+.lf .btn{border:0;cursor:pointer;font-family:inherit;max-width:none;margin-top:16px;letter-spacing:.3px}
+.lf .err{color:#c0183d;font-size:14px;margin-top:8px;min-height:1em}
+.micro{text-align:center;font-size:13.5px;margin-top:10px;opacity:.75}
+.pre{text-align:center;font-weight:700;margin:22px auto 0;max-width:520px}
+.pre + .btn{margin-top:10px}
+.vlabel{font-weight:700;margin:0 0 10px;color:#d9d9e0}
+@keyframes cta{0%,86%,100%{transform:scale(1)}93%{transform:scale(1.035)}}
+.btn.pulse{animation:cta 4.5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
 </style>
 </head>
 <body>
@@ -101,12 +120,25 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
 <section class="dark band top" style="padding-top:34px">
   <div class="wrap">
     <h1>Cómo genero más de <em>100.000 € al mes</em> en TikTok Shop sin stock ni tienda</h1>
-    <p class="lead">Y cómo puedes empezar tú como afiliada, paso a paso, aunque hoy no sepas por dónde empezar.</p>
+    <p class="lead">Déjame tu WhatsApp y <b>hoy mismo estudio tu caso</b>: te digo por dónde empezar o qué cambiar para vender más.</p>
+    <form class="lf" id="form" novalidate>
+      <div class="who"><img src="img/guia-cris.jpg?v=3" alt="Cris" width="58" height="58"><div><b>Te escribo yo por WhatsApp</b><span>Rellénalo en 10 segundos. Es gratis.</span></div></div>
+      <div id="lfields">
+      <label for="fn">Nombre</label><input id="fn" type="text" autocomplete="name" required>
+      <label for="fw">WhatsApp</label><div class="row"><select id="fp" aria-label="Prefijo"><option value="+34">🇪🇸 +34</option><option value="+52">🇲🇽 +52</option><option value="+54">🇦🇷 +54</option><option value="+57">🇨🇴 +57</option><option value="+56">🇨🇱 +56</option><option value="+51">🇵🇪 +51</option><option value="+593">🇪🇨 +593</option><option value="+58">🇻🇪 +58</option><option value="+598">🇺🇾 +598</option><option value="+1">🇺🇸 +1</option><option value="+351">🇵🇹 +351</option><option value="+44">🇬🇧 +44</option><option value="+33">🇫🇷 +33</option><option value="+39">🇮🇹 +39</option><option value="+49">🇩🇪 +49</option></select><input id="fw" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="600 000 000" required></div>
+      <label for="fl">¿En qué punto estás?</label><select id="fl" required><option value="" disabled selected>Elige una opción</option><option value="cero">Empiezo de cero</option><option value="sin-ventas">Tengo cuenta, pero aún no vendo</option><option value="vende">Ya vendo y quiero vender más</option></select>
+      <label for="fu">¿Cómo de urgente es para ti?</label><select id="fu" required><option value="" disabled selected>Elige una opción</option><option value="urgente">Urgente: quiero empezar ya</option><option value="sin-prisa">Me interesa, sin prisa</option><option value="curiosidad">Solo curiosidad</option></select>
+      <div class="ck"><input id="fc" type="checkbox"><label for="fc" style="margin:0;font-weight:400;font-size:12.5px">Acepto que Cris me escriba por WhatsApp sobre el Método Cris. Puedo pedir que pare cuando quiera.</label></div>
+      <button class="btn pulse" id="fb" type="submit">QUIERO EMPEZAR →</button>
+      <div class="micro">Gratis · 10 segundos · no es un pago</div>
+      <div class="err" id="fe"></div>
+      </div>
+    </form>
+    <p class="vlabel">¿Quieres ver antes cómo lo hago? Te lo cuento en este vídeo 👇</p>
     <div class="video">
       <video id="vsl" src="video.mp4?v=3" poster="img/poster-video.jpg?v=1" playsinline preload="metadata"></video>
       <button class="vplay" id="vplay" aria-label="Reproducir vídeo"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span></button>
     </div>
-    <a class="btn" data-track="comprar-hero" href="https://app.metododecris.com/empezar/">Quiero empezar</a>
     <div class="figs">
       <div><b>118K €</b><span>vendidos en noviembre</span></div>
       <div><b>14,4K €</b><span>de comisiones en noviembre</span></div>
@@ -186,7 +218,9 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
       </div>
       <div class="extra" style="margin-top:12px"><b>+ Llamadas grupales cada mes conmigo</b>: hablamos en directo, resuelvo tus dudas y vemos juntas qué te está fallando para que lo corrijas cuanto antes.</div>
     </div>
-    <a class="btn" data-track="comprar-despues-beneficios" href="https://app.metododecris.com/empezar/">Quiero empezar</a>
+    <p class="pre">¿Quieres que vea cómo hacerlo tú? Déjame tu WhatsApp y estudio tu caso.</p>
+    <a class="btn" data-track="comprar-despues-beneficios" href="#form">QUIERO EMPEZAR →</a>
+    <div class="micro">Gratis · 10 segundos · no es un pago</div>
   </div>
 </section>
 
@@ -197,7 +231,9 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
   <div class="wrap">
     <h2>El mejor momento para empezar <em>fue ayer</em>. El segundo, hoy.</h2>
     <p>Dentro de un año puedes estar deseando haber empezado hoy. Te espero dentro 💛 — Cris</p>
-    <a class="btn" data-track="comprar-final" href="https://app.metododecris.com/empezar/">Quiero empezar</a>
+    <p class="pre">Cuéntame dónde estás y te digo por dónde seguir.</p>
+    <a class="btn" data-track="comprar-final" href="#form">QUIERO EMPEZAR →</a>
+    <div class="micro">Gratis · 10 segundos · no es un pago</div>
   </div>
 </section>
 
@@ -211,9 +247,11 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
       <details><summary>¿Cuánto tiempo necesito al día?</summary><p>Yo empecé grabando antes de ir a la oficina y los fines de semana. Lo importante no es tener muchas horas, sino ser constante unas semanas.</p></details>
       <details><summary>¿Cuándo voy a ver resultados?</summary><p>Depende de tu trabajo y tu constancia, y no te lo puedo prometer. Lo que sí hago es enseñarte lo que a mí me funciona para que no pierdas el año de prueba y error que perdí yo.</p></details>
       <details><summary>¿Qué incluye el Método Cris?</summary><p>El curso completo paso a paso, mi canal de WhatsApp privado (los productos y hooks que me funcionan cada semana) y llamadas grupales cada mes conmigo para resolver tus dudas.</p></details>
-      <details><summary>¿Cómo empiezo?</summary><p>Pulsa en “Quiero empezar”, déjame tu nombre y tu WhatsApp y te enseño cómo entrar. El acceso es al momento y para siempre.</p></details>
+      <details><summary>¿Qué pasa cuando dejo mi número?</summary><p>Te escribo por WhatsApp ese mismo día, vemos tu caso y te digo por dónde seguir. Es gratis y no te compromete a nada.</p></details>
     </div>
-    <a class="btn" data-track="comprar-faq" href="https://app.metododecris.com/empezar/">Quiero empezar</a>
+    <p class="pre">¿Te queda alguna duda? Te la resuelvo yo por WhatsApp.</p>
+    <a class="btn" data-track="comprar-faq" href="#form">QUIERO EMPEZAR →</a>
+    <div class="micro">Gratis · 10 segundos · no es un pago</div>
   </div>
 </section>
 
@@ -222,7 +260,7 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
   <div class="wrap">© 2026 Método Cris · Los resultados mostrados son los de Cris y dependen del trabajo y la constancia de cada persona.</div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn" data-track="comprar-boton-fijo" href="https://app.metododecris.com/empezar/">Quiero empezar</a></div>
+<div class="sticky" id="sticky"><a class="btn" data-track="comprar-boton-fijo" href="#form">QUIERO EMPEZAR →</a></div>
 
 <script>
 {
@@ -242,13 +280,37 @@ v.addEventListener('play',function(){v.parentNode.classList.add('playing');v.set
 (function(){
   if(!window.mcHit)return;
   mcHit('landing_view');
-  document.querySelectorAll('a[href*="/empezar"]').forEach(function(a){a.addEventListener('click',function(){mcHit('click_buy',a.getAttribute('data-track')||'');});});
+  document.querySelectorAll('a[href="#form"]').forEach(function(a){a.addEventListener('click',function(){mcHit('click_buy',a.getAttribute('data-track')||'');});});
   var v=document.getElementById('vsl');
   if(v){var h={};
     v.addEventListener('play',function(){if(!h.p){h.p=1;mcHit('video_play');}});
     v.addEventListener('timeupdate',function(){if(v.duration&&v.currentTime/v.duration>=.5&&!h.m){h.m=1;mcHit('video_50');}});
     v.addEventListener('ended',function(){if(!h.e){h.e=1;mcHit('video_end');}});
   }
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('form');if(!f)return;
+  var $=function(i){return document.getElementById(i)};
+  var q=new URLSearchParams(location.search);
+  var origen=q.get('src')||q.get('r')||window.mcSrc||'landing';
+  document.querySelectorAll('a[href="#form"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();f.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){try{$('fn').focus({preventScroll:true})}catch(x){}},500);});});
+  var seen=false;f.addEventListener('focusin',function(){if(!seen){seen=true;window.mcHit&&mcHit('empezar_view');}});
+  f.addEventListener('submit',function(ev){ev.preventDefault();var e=$('fe');e.textContent='';
+    var n=$('fn').value.trim(),w=$('fw').value.trim();
+    if(!n||!w){e.textContent='Pon tu nombre y tu WhatsApp.';return}
+    if(!$('fl').value||!$('fu').value){e.textContent='Elige una opción en los dos desplegables.';return}
+    if(!$('fc').checked){e.textContent='Marca la casilla para continuar.';return}
+    var wa=w.charAt(0)==='+'?w:$('fp').value+' '+w,b=$('fb');b.disabled=true;b.textContent='Un momento…';
+    window.mcHit&&mcHit('empezar_submit');
+    fetch('https://app.metododecris.com/api/start',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:n,whatsapp:wa,consent:true,origen:origen,nivel:$('fl').value,urgencia:$('fu').value})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Error');return d})})
+    .then(function(){var fn=n.split(' ')[0].replace(/[<>&"']/g,'');
+      $('lfields').innerHTML='<p style="font-size:19px;margin:6px 0"><b>¡Listo, '+fn+'!</b> 💛</p><p style="margin:0 0 14px">Ya tengo tu número. Te escribo por WhatsApp en un rato para estudiar tu caso.</p><p style="margin:0 0 4px;font-size:15px">Mientras tanto, te regalo mi guía:</p><a class="btn" style="margin-top:8px" href="https://app.metododecris.com/guia/guia-metodo-cris.pdf" target="_blank" rel="noopener">Descargar la guía gratis →</a>';
+      var st=document.getElementById('sticky');if(st)st.remove();})
+    .catch(function(x){e.textContent=x.message||'No se ha podido enviar. Prueba otra vez.';b.disabled=false;b.textContent='QUIERO EMPEZAR →'});
+  });
 })();
 </script>
 <!-- Estadísticas: Senpai Stats (panel propio) -->
