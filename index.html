@@ -100,6 +100,7 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
 .pre + .btn{margin-top:10px}
 @keyframes cta{0%,86%,100%{transform:scale(1)}93%{transform:scale(1.035)}}
 .btn.pulse{animation:cta 4.5s ease-in-out infinite}
+.btn.opt{margin-top:10px;padding:15px;font-size:17px}
 @media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
 </style>
 </head>
@@ -113,8 +114,11 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
       <video id="vsl" src="video.mp4?v=3" poster="img/poster-video.jpg?v=1" playsinline preload="metadata"></video>
       <button class="vplay" id="vplay" aria-label="Reproducir vídeo"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span></button>
     </div>
-    <p class="pre" style="color:#fff">Cuéntame dónde estás y hoy mismo estudio tu caso por WhatsApp.</p>
-    <a class="btn pulse" data-track="comprar-hero" href="https://app.metododecris.com/empezar/">QUIERO EMPEZAR →</a>
+    <p class="pre" style="color:#fff;font-size:21px">¿En qué punto estás?</p>
+    <a class="btn opt" data-track="hero-cero" href="https://app.metododecris.com/empezar/?lv=cero">Empiezo de cero →</a>
+    <a class="btn opt" data-track="hero-sin-ventas" href="https://app.metododecris.com/empezar/?lv=sin-ventas">Tengo cuenta, pero aún no vendo →</a>
+    <a class="btn opt" data-track="hero-vende" href="https://app.metododecris.com/empezar/?lv=vende">Ya vendo y quiero vender más →</a>
+    <p class="pre" style="color:#fff;font-weight:500;font-size:15px;margin-top:14px">Pulsa la tuya y te escribo hoy por WhatsApp para estudiar tu caso.</p>
     <div class="figs">
       <div><b>118K €</b><span>vendidos en noviembre</span></div>
       <div><b>14,4K €</b><span>de comisiones en noviembre</span></div>
@@ -255,7 +259,7 @@ v.addEventListener('play',function(){v.parentNode.classList.add('playing');v.set
   mcHit('landing_view');
   document.querySelectorAll('a[href*="/empezar"]').forEach(function(a){a.addEventListener('click',function(){mcHit('click_buy',a.getAttribute('data-track')||'');});});
   // keep the traffic source when the landing is opened with ?src=…
-  var src=new URLSearchParams(location.search).get('src');if(src)document.querySelectorAll('a[href*="/empezar"]').forEach(function(a){a.href='https://app.metododecris.com/empezar/?src='+encodeURIComponent(src);});
+  var src=new URLSearchParams(location.search).get('src');if(src)document.querySelectorAll('a[href*="/empezar"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('src',src);a.href=u.toString();});
   var v=document.getElementById('vsl');
   if(v){var h={};
     v.addEventListener('play',function(){if(!h.p){h.p=1;mcHit('video_play');}});
