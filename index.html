@@ -100,7 +100,20 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
 .pre + .btn{margin-top:10px}
 @keyframes cta{0%,86%,100%{transform:scale(1)}93%{transform:scale(1.035)}}
 .btn.pulse{animation:cta 4.5s ease-in-out infinite}
-.btn.opt{margin-top:10px;padding:15px;font-size:17px}
+.quiz{max-width:480px;margin:26px auto 0;background:#17171f;border:1.5px solid rgba(255,46,99,.55);border-radius:20px;padding:18px 18px 20px;box-shadow:0 0 34px rgba(255,46,99,.18);scroll-margin-top:16px;text-align:left}
+.qtop{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:700;letter-spacing:.3px;color:#ff8fab;text-transform:uppercase}
+.qs{display:none}.qs.on{display:block}
+.quiz h3{color:#fff;font-size:21px;line-height:1.25;margin:12px 0 14px;font-weight:800}
+.qo{display:flex;align-items:center;gap:12px;width:100%;background:#22222c;color:#fff;border:1.5px solid #3a3a48;border-radius:14px;padding:15px 14px;font:inherit;font-size:16.5px;font-weight:700;text-align:left;margin-top:10px;cursor:pointer}
+.qo:hover,.qo:focus-visible{border-color:var(--pink);background:#2a2230}
+.qo i{flex:none;font-style:normal;width:28px;height:28px;border-radius:8px;background:var(--pink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+.quiz input,.quiz select{width:100%;background:#fff;color:#0e0e12;border:0;border-radius:12px;padding:15px 14px;font:inherit;font-size:17px}
+.qrow{display:flex;gap:8px}.qrow select{width:auto;flex:none}
+.quiz .btn.qnext{margin-top:14px;max-width:none;border:0;cursor:pointer;font-family:inherit}
+.qback{display:block;margin:12px auto 0;background:none;border:0;color:#9a9aa8;font:inherit;font-size:14px;cursor:pointer}
+.qsmall{font-size:12.5px;color:#9a9aa8;margin:10px 0 0;line-height:1.45;text-align:center}
+.qtxt{color:#e9e9ee;font-size:16px;margin:0}
+.qerr{color:#ff8fab;font-size:14px;margin-top:10px;text-align:center;min-height:0}
 @media(prefers-reduced-motion:reduce){.btn.pulse{animation:none}}
 </style>
 </head>
@@ -114,10 +127,34 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
       <video id="vsl" src="video.mp4?v=3" poster="img/poster-video.jpg?v=1" playsinline preload="metadata"></video>
       <button class="vplay" id="vplay" aria-label="Reproducir vídeo"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span></button>
     </div>
-    <p class="pre" style="color:#fff;font-size:20px">Dime en qué punto estás y estudio tu caso</p>
-    <a class="btn opt" data-track="hero-cero" href="https://app.metododecris.com/empezar/?lv=cero">Empiezo de cero →</a>
-    <a class="btn opt" data-track="hero-sin-ventas" href="https://app.metododecris.com/empezar/?lv=sin-ventas">Tengo cuenta, pero aún no vendo →</a>
-    <a class="btn opt" data-track="hero-vende" href="https://app.metododecris.com/empezar/?lv=vende">Ya vendo y quiero vender más →</a>
+    <div class="quiz" id="caso">
+      <div class="qtop"><span id="qn">1 de 3</span><span>Al terminar te llevas mi guía</span></div>
+      <div class="qs on" data-s="1">
+        <h3>Dime en qué punto estás y estudio tu caso</h3>
+        <button type="button" class="qo" data-lv="cero"><i>A</i>Empiezo de cero</button>
+        <button type="button" class="qo" data-lv="sin-ventas"><i>B</i>Tengo cuenta, pero aún no vendo</button>
+        <button type="button" class="qo" data-lv="vende"><i>C</i>Ya vendo y quiero vender más</button>
+      </div>
+      <div class="qs" data-s="2">
+        <h3>¿Cómo te llamas?</h3>
+        <input id="qname" type="text" autocomplete="given-name" placeholder="Tu nombre" maxlength="60">
+        <button type="button" class="btn qnext" id="qb2">SIGUIENTE →</button>
+        <button type="button" class="qback" data-to="1">← Atrás</button>
+      </div>
+      <div class="qs" data-s="3">
+        <h3>¿A qué WhatsApp te escribo?</h3>
+        <div class="qrow"><select id="qpre" aria-label="Prefijo"><option value="+34">🇪🇸 +34</option><option value="+52">🇲🇽 +52</option><option value="+54">🇦🇷 +54</option><option value="+57">🇨🇴 +57</option><option value="+56">🇨🇱 +56</option><option value="+51">🇵🇪 +51</option><option value="+593">🇪🇨 +593</option><option value="+58">🇻🇪 +58</option><option value="+598">🇺🇾 +598</option><option value="+595">🇵🇾 +595</option><option value="+591">🇧🇴 +591</option><option value="+506">🇨🇷 +506</option><option value="+507">🇵🇦 +507</option><option value="+502">🇬🇹 +502</option><option value="+503">🇸🇻 +503</option><option value="+504">🇭🇳 +504</option><option value="+505">🇳🇮 +505</option><option value="+1">🇺🇸 +1</option><option value="+1809">🇩🇴 +1</option><option value="+351">🇵🇹 +351</option><option value="+33">🇫🇷 +33</option><option value="+39">🇮🇹 +39</option><option value="+49">🇩🇪 +49</option><option value="+44">🇬🇧 +44</option><option value="+41">🇨🇭 +41</option><option value="+32">🇧🇪 +32</option><option value="+31">🇳🇱 +31</option></select><input id="qwa" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="600 000 000"></div>
+        <button type="button" class="btn qnext" id="qb3">VER MI GUÍA →</button>
+        <p class="qsmall">Te escribo yo por WhatsApp para estudiar tu caso. Al enviar aceptas que te escriba sobre el Método Cris; puedes pedir que pare cuando quieras.</p>
+        <button type="button" class="qback" data-to="2">← Atrás</button>
+      </div>
+      <div class="qs" data-s="4">
+        <h3 id="qdone">¡Listo! 💛</h3>
+        <p class="qtxt">Ya tengo tu número. Te escribo por WhatsApp en un rato para estudiar tu caso. Mientras tanto, aquí tienes mi guía:</p>
+        <a class="btn qnext" id="qguide" href="https://app.metododecris.com/guia/guia-empezar-tiktok-shop.pdf" target="_blank" rel="noopener">DESCARGAR LA GUÍA →</a>
+      </div>
+      <div class="qerr" id="qerr"></div>
+    </div>
     <div class="figs">
       <div><b>118K €</b><span>vendidos en noviembre</span></div>
       <div><b>14,4K €</b><span>de comisiones en noviembre</span></div>
@@ -137,7 +174,7 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
       <figure><img src="img/d27.jpg?v=3" alt="27 de noviembre: 6,4K € de GMV y 888,7 € de comisiones" loading="lazy"><figcaption>Otro día: 888 € de comisiones</figcaption></figure>
     </div>
     <p class="pre">¿Quieres que te diga cómo empezar tú?</p>
-    <a class="btn" data-track="comprar-resultados" href="https://app.metododecris.com/empezar/">QUIERO EMPEZAR →</a>
+    <a class="btn" data-track="comprar-resultados" href="#caso">QUIERO EMPEZAR →</a>
   </div>
 </section>
 
@@ -153,7 +190,7 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
   </div>
   <div class="wrap">
     <p class="pre">Yo empecé sin saber nada. Cuéntame tu caso y te digo por dónde seguir.</p>
-    <a class="btn" data-track="comprar-historia" href="https://app.metododecris.com/empezar/">QUIERO EMPEZAR →</a>
+    <a class="btn" data-track="comprar-historia" href="#caso">QUIERO EMPEZAR →</a>
   </div>
 </section>
 
@@ -204,7 +241,7 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
       <div class="extra" style="margin-top:12px"><b>+ Llamadas grupales cada mes conmigo</b>: hablamos en directo, resuelvo tus dudas y vemos juntas qué te está fallando para que lo corrijas cuanto antes.</div>
     </div>
     <p class="pre">¿Quieres que vea cómo hacerlo tú?</p>
-    <a class="btn" data-track="comprar-despues-beneficios" href="https://app.metododecris.com/empezar/">QUIERO EMPEZAR →</a>
+    <a class="btn" data-track="comprar-despues-beneficios" href="#caso">QUIERO EMPEZAR →</a>
   </div>
 </section>
 
@@ -216,7 +253,7 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
     <h2>El mejor momento para empezar <em>fue ayer</em>. El segundo, hoy.</h2>
     <p>Dentro de un año puedes estar deseando haber empezado hoy. Te espero dentro 💛 — Cris</p>
     <p class="pre">Cuéntame dónde estás y te digo por dónde seguir.</p>
-    <a class="btn" data-track="comprar-final" href="https://app.metododecris.com/empezar/">QUIERO EMPEZAR →</a>
+    <a class="btn" data-track="comprar-final" href="#caso">QUIERO EMPEZAR →</a>
   </div>
 </section>
 
@@ -233,7 +270,7 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
       <details><summary>¿Qué pasa cuando dejo mi número?</summary><p>Te escribo por WhatsApp ese mismo día, vemos tu caso y te digo por dónde seguir. Es gratis y no te compromete a nada.</p></details>
     </div>
     <p class="pre">¿Te queda alguna duda? Te la resuelvo yo por WhatsApp.</p>
-    <a class="btn" data-track="comprar-faq" href="https://app.metododecris.com/empezar/">QUIERO EMPEZAR →</a>
+    <a class="btn" data-track="comprar-faq" href="#caso">QUIERO EMPEZAR →</a>
   </div>
 </section>
 
@@ -242,7 +279,7 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
   <div class="wrap">© 2026 Método Cris · Los resultados mostrados son los de Cris y dependen del trabajo y la constancia de cada persona.</div>
 </footer>
 
-<div class="sticky" id="sticky"><a class="btn pulse" data-track="comprar-boton-fijo" href="https://app.metododecris.com/empezar/">QUIERO EMPEZAR →</a></div>
+<div class="sticky" id="sticky"><a class="btn pulse" data-track="comprar-boton-fijo" href="#caso">QUIERO EMPEZAR →</a></div>
 
 <script>
 {
@@ -256,15 +293,44 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
 b.addEventListener('click',function(){v.parentNode.classList.add('playing');v.setAttribute('controls','');v.play();});
 v.addEventListener('play',function(){v.parentNode.classList.add('playing');v.setAttribute('controls','');});})();
 </script>
+<script>
+// step-by-step card: starting point -> name -> WhatsApp -> guide. The lead goes to the setter by email.
+(function(){
+  var q=document.getElementById('caso');if(!q)return;
+  var API='https://app.metododecris.com/api/start',lv='',busy=false;
+  var $=function(id){return document.getElementById(id)},err=$('qerr');
+  var hit=function(e,l){try{window.mcHit&&mcHit(e,l)}catch(x){}};
+  function show(n){q.querySelectorAll('.qs').forEach(function(d){d.classList.toggle('on',d.getAttribute('data-s')==String(n))});
+    $('qn').textContent=n>3?'Hecho':n+' de 3';err.textContent='';
+    var f=n==2?$('qname'):n==3?$('qwa'):null;if(f)setTimeout(function(){try{f.focus({preventScroll:true})}catch(x){}},60);}
+  q.querySelectorAll('.qo').forEach(function(b){b.addEventListener('click',function(){lv=b.getAttribute('data-lv');hit('click_buy','hero-'+lv);hit('empezar_view');show(2);});});
+  q.querySelectorAll('.qback').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-to'));});});
+  function step2(){if($('qname').value.trim().length<2){err.textContent='Dime tu nombre para saber cómo llamarte.';return}show(3);}
+  $('qb2').addEventListener('click',step2);
+  $('qname').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();step2();}});
+  function send(){if(busy)return;var name=$('qname').value.trim(),raw=$('qwa').value.trim();
+    if(raw.replace(/\D/g,'').length<6){err.textContent='Revisa tu número de WhatsApp.';return}
+    var wa=raw.charAt(0)==='+'?raw:$('qpre').value+' '+raw,b=$('qb3');
+    var src=new URLSearchParams(location.search).get('src')||window.mcSrc||'';
+    busy=true;b.textContent='Un momento…';err.textContent='';hit('empezar_submit');
+    fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:name,whatsapp:wa,consent:true,origen:src,nivel:lv})})
+      .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'No se ha podido enviar. Prueba otra vez.');});})
+      .then(function(){$('qdone').textContent='¡Listo, '+name.split(' ')[0]+'! 💛';
+        if(lv==='vende')$('qguide').href='https://app.metododecris.com/guia/guia-metodo-cris.pdf';show(4);})
+      .catch(function(x){err.textContent=x.message||'No se ha podido enviar. Prueba otra vez.';})
+      .then(function(){busy=false;b.textContent='VER MI GUÍA →';});}
+  ['qname','qwa'].forEach(function(i){$(i).addEventListener('input',function(){err.textContent='';});});
+  $('qb3').addEventListener('click',send);
+  $('qwa').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send();}});
+})();
+</script>
 <!-- Estadísticas propias del funnel (panel admin de la plataforma) -->
 <script src="https://app.metododecris.com/assets/mc-track.js"></script>
 <script>
 (function(){
   if(!window.mcHit)return;
   mcHit('landing_view');
-  document.querySelectorAll('a[href*="/empezar"]').forEach(function(a){a.addEventListener('click',function(){mcHit('click_buy',a.getAttribute('data-track')||'');});});
-  // keep the traffic source when the landing is opened with ?src=…
-  var src=new URLSearchParams(location.search).get('src');if(src)document.querySelectorAll('a[href*="/empezar"]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('src',src);a.href=u.toString();});
+  document.querySelectorAll('a[data-track]').forEach(function(a){a.addEventListener('click',function(){mcHit('click_buy',a.getAttribute('data-track')||'');});});
   var v=document.getElementById('vsl');
   if(v){var h={};
     v.addEventListener('play',function(){if(!h.p){h.p=1;mcHit('video_play');}});
