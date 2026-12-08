@@ -263,7 +263,7 @@ footer{padding:28px 0 40px;font-size:13px;color:#8a8a95;text-align:center}
       <div class="qs" data-s="4">
         <h3 id="qdone">¡Listo! 💛</h3>
         <p class="qtxt">Ya tengo tu número. Te escribo por WhatsApp en un rato para estudiar tu caso. Mientras tanto, aquí tienes mi guía:</p>
-        <a class="btn qnext" id="qguide" href="https://app.metododecris.com/guia/guia-empezar-tiktok-shop.pdf" target="_blank" rel="noopener">DESCARGAR LA GUÍA →</a>
+        <a class="btn qnext" id="qguide" href="https://app.metododecris.com/guia/ver/empezar-tiktok-shop/">VER MI GUÍA →</a>
       </div>
       <div class="qerr" id="qerr"></div>
     </div>
@@ -332,7 +332,7 @@ v.addEventListener('play',function(){v.parentNode.classList.add('playing');v.set
     fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:name,whatsapp:wa,consent:true,origen:src,nivel:lv})})
       .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'No se ha podido enviar. Prueba otra vez.');});})
       .then(function(){$('qdone').textContent='¡Listo, '+name.split(' ')[0]+'! 💛';
-        if(lv==='vende')$('qguide').href='https://app.metododecris.com/guia/guia-metodo-cris.pdf';show(4);})
+        if(lv==='vende')$('qguide').href='https://app.metododecris.com/guia/ver/metodo-cris/';show(4);})
       .catch(function(x){err.textContent=x.message||'No se ha podido enviar. Prueba otra vez.';})
       .then(function(){busy=false;b.textContent='DESCARGAR MI GUÍA →';});}
   ['qname','qwa'].forEach(function(i){$(i).addEventListener('input',function(){err.textContent='';});});
